@@ -1,0 +1,42 @@
+/* Top of the trip page: title, trip picker, summary, stats */
+.trip-hero {
+  margin-bottom: 2rem;
+}
+
+.trip-hero__title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  letter-spacing: -0.02em;
+}
+
+.trip-hero__summary {
+  max-width: 60ch;
+  margin: 0.75rem 0 1.25rem;
+  font-size: 1.1rem;
+}
+
+/* Dropdown to move between trips to the same country */
+.trip-switcher {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.trip-switcher__select {
+  font: inherit;
+  font-weight: 600;
+  color: var(--text-h);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999rem;
+  padding: 0.3125rem 0.75rem;
+  cursor: pointer;
+}
+
+.trip-switcher__select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

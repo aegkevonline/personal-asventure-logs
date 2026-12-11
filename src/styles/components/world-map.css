@@ -1,0 +1,96 @@
+/* Home page map with the trip list beside it (WorldMap.tsx) */
+.world-map {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 20rem;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.world-map__frame {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.world-map__canvas {
+  height: var(--map-height);
+}
+
+.world-map__legend {
+  position: absolute;
+  z-index: 2;
+  left: 0.75rem;
+  bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999rem;
+}
+
+.world-map__swatch {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.world-map__swatch--country {
+  background: var(--visited);
+  border-radius: 0.1875rem;
+}
+
+.world-map__swatch--pin {
+  margin-left: 0.5rem;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+/* Legend dot for a completed trip: the pin dot with a check mark */
+.world-map__swatch--completed {
+  display: inline-grid;
+  place-items: center;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #fff;
+}
+
+.world-map__swatch--completed svg {
+  width: 0.5rem;
+  height: 0.5rem;
+}
+
+.world-map__side {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  /* Same height as the map frame (canvas + its 1px borders); long content scrolls. */
+  height: calc(var(--map-height) + 2px);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+@media (max-width: 56.25rem) {
+  .world-map {
+    grid-template-columns: 1fr;
+  }
+
+  .world-map__side {
+    height: auto;
+    max-height: calc(var(--map-height) + 2px);
+  }
+}
+
+/* Keep the map credits clear of the legend: a long credit (satellite imagery) wraps on the right */
+.world-map__frame .maplibregl-ctrl-bottom-right {
+  max-width: calc(100% - 13.75rem);
+}

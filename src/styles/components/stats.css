@@ -1,0 +1,35 @@
+/* Row of big numbers with a label under each (a <dl>) */
+.stats {
+  display: flex;
+  gap: 1.75rem;
+  margin: 0;
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.stats__label {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stats__value {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A value that's words rather than a number, e.g. dates */
+.stats__value--text {
+  font-size: 1.1rem;
+}
+
+.stats__of {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--muted);
+}

@@ -1,0 +1,14 @@
+.breadcrumb {
+  margin-bottom: 1.25rem;
+}
+
+.breadcrumb__link {
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.breadcrumb__link:hover {
+  color: var(--accent);
+}

@@ -1,0 +1,53 @@
+/*
+ * Every stylesheet, in cascade order. Class names follow BEM:
+ *   .block, .block__element, .block--modifier, .block__element--modifier
+ * One block per file (a page file may hold the small blocks only that page uses).
+ */
+
+/* Base: design tokens, element defaults, the page shell */
+@import './base/tokens.css';
+@import './base/reset.css';
+@import './base/layout.css';
+
+/* Shared components, used across pages */
+@import './components/eyebrow.css';
+@import './components/hint.css';
+@import './components/button.css';
+@import './components/tabs.css';
+@import './components/search-field.css';
+@import './components/stats.css';
+@import './components/progress-bar.css';
+@import './components/category.css';
+@import './components/status-badge.css';
+@import './components/flag.css';
+@import './components/trip-features.css';
+@import './components/number-badge.css';
+@import './components/empty-state.css';
+@import './components/fold-toggle.css';
+@import './components/breadcrumb.css';
+@import './components/map-loading.css';
+@import './components/map-pin.css';
+@import './components/map-controls.css';
+@import './components/world-map.css';
+@import './components/trip-details.css';
+@import './components/trip-index.css';
+@import './components/timeline.css';
+@import './components/world-progress.css';
+@import './components/trip-map.css';
+
+/* Pages */
+@import './pages/home.css';
+@import './pages/not-found.css';
+@import './pages/trip/trip-page.css';
+@import './pages/trip/trip-hero.css';
+@import './pages/trip/itinerary.css';
+@import './pages/trip/area-section.css';
+@import './pages/trip/place.css';
+@import './pages/trip/hike-stats.css';
+@import './pages/trip/trail-totals.css';
+@import './pages/trip/elevation-profile.css';
+@import './pages/trip/trip-pager.css';
+@import './pages/trip/map-badge.css';
+
+/* Last, so it overrides every animation and transition above */
+@import './base/motion.css';

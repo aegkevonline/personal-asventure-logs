@@ -1,0 +1,51 @@
+/* Buttons floating in a map's top-right corner (zoom, reset view) */
+.map-controls {
+  position: absolute;
+  z-index: 2;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.map-controls__button {
+  display: grid;
+  place-items: center;
+  width: 2.125rem;
+  padding: 0;
+  height: 2.125rem;
+  border: 0;
+  background: transparent;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.map-controls__button + .map-controls__button {
+  border-top: 1px solid var(--border);
+}
+
+.map-controls__icon {
+  display: block;
+}
+
+.map-controls__button--text {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* A toggle that's on, e.g. 3D view */
+.map-controls__button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.map-controls__button:hover:not([aria-pressed='true']) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}

@@ -1,0 +1,16 @@
+/* Placeholder while the map library loads */
+.map-loading {
+  display: grid;
+  place-items: center;
+  height: var(--map-height);
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+/* Inside a container that already draws the frame */
+.map-loading--flush {
+  border: 0;
+  border-radius: 0;
+}

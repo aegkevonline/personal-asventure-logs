@@ -1,0 +1,36 @@
+/* Previous / next trip links at the bottom of the page */
+.trip-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.trip-pager__link {
+  display: flex;
+  flex-direction: column;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: inherit;
+}
+
+.trip-pager__link:hover {
+  background: var(--accent-soft);
+}
+
+.trip-pager__link--next {
+  text-align: right;
+}
+
+.trip-pager__direction {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.trip-pager__name {
+  font-weight: 700;
+  color: var(--text-h);
+}

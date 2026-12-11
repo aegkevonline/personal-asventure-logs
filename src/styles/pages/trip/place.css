@@ -1,0 +1,166 @@
+/* One place in an area's list: number, name, notes, links, photo */
+.place {
+  display: grid;
+  grid-template-columns: 1.625rem minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  position: relative;
+  padding: 0.75rem 0.5rem;
+  border-radius: 0.625rem;
+  scroll-margin: 20.625rem 0 1.25rem;
+  transition: background 150ms;
+}
+
+/* Straight dividers between places (a border would curve with the row's rounded corners) */
+.place + .place::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0.5rem;
+  right: 0.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.place--active::before,
+.place--active + .place::before {
+  display: none;
+}
+
+.place--clickable {
+  cursor: pointer;
+}
+
+.place--clickable:hover:not(.place--active) {
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+/* The hover wash replaces the dividers either side, as the active one does */
+.place--clickable:hover::before,
+.place--clickable:hover + .place::before {
+  display: none;
+}
+
+.place--active {
+  background: var(--accent-soft);
+}
+
+.place__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+/* Name row; a hike adds its fold toggle on the right */
+.place__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  align-self: stretch;
+  /* Keep the row's height steady whether or not it has a toggle */
+  min-height: 1.5rem;
+}
+
+.place__head .fold-toggle {
+  margin: -0.125rem -0.25rem -0.125rem auto;
+}
+
+/* "5.5 km · Moderate", shown while a hike is folded */
+.place__summary {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* What a hike folds away */
+.place__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+/* A hike's details: space between description, stats, elevation profile and links */
+.place__details--sections {
+  gap: 1.25rem;
+}
+
+/* Space under the hike's name, a little tighter than between sections (0.75rem with the body's gap) */
+.place__head + .place__details--sections {
+  margin-top: 0.5rem;
+}
+
+.place__details--sections > * {
+  margin: 0;
+}
+
+/* The elevation profile spans the card */
+.place__details--sections > .elevation-profile {
+  align-self: stretch;
+}
+
+.place__name {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+/* Not on the map, so not a button */
+.place__name:not(.place__name--static):hover {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.1875rem;
+}
+
+.place__description,
+.place__notes {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.place__description {
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.place__links {
+  display: flex;
+  gap: 0.875rem;
+  margin: 0.125rem 0 0;
+  font-size: 0.8rem;
+}
+
+.place__link {
+  color: var(--accent);
+}
+
+/* Their display rules would otherwise override [hidden] */
+.place__details[hidden],
+.place__image[hidden] {
+  display: none;
+}
+
+.place__image {
+  width: 6rem;
+  height: 6rem;
+  object-fit: cover;
+  border-radius: 0.625rem;
+  background: var(--accent-soft);
+}
+
+@media (max-width: 32.5rem) {
+  .place {
+    grid-template-columns: 1.625rem minmax(0, 1fr);
+  }
+
+  .place__image {
+    grid-column: 2;
+    width: 100%;
+    height: 10rem;
+  }
+}

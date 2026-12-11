@@ -1,0 +1,72 @@
+/* Places tabs: one collapsible card per area, its heading on top and its places below */
+.area-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+/* "Expand all" / "Collapse all", above the cards on the right */
+.area-list__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  /* Sit closer to the first card than the cards sit to each other */
+  margin-bottom: -0.625rem;
+}
+
+.area-section {
+  padding: 0.375rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.area-section__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.75rem;
+  margin: 0;
+  padding: 0.625rem 0.25rem 0.625rem 0.5rem;
+  font-size: 1.05rem;
+}
+
+.area-section__name {
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.area-section__link {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--accent);
+}
+
+/* "10 places", shown while folded */
+.area-section__count {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.area-section__toggle {
+  margin-left: auto;
+}
+
+/* Line between the heading and the area's places */
+.area-section__heading + .area-section__body:not([hidden]) {
+  border-top: 1px solid var(--border);
+}
+
+.area-section__description {
+  margin: 0.625rem 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.area-section__places {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}

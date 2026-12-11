@@ -1,0 +1,6 @@
+/* The shell every page sits in (App.tsx) */
+.app {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}

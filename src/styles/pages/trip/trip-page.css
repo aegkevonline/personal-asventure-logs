@@ -1,0 +1,48 @@
+/* A country's trip page (TripPage.tsx): place lists on the left, sticky map on the right */
+.trip-page__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.trip-page__sections {
+  display: flex;
+  flex-direction: column;
+  /* Space between the tabs toolbar and the tab's content */
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+/* Row holding the detail tabs (Itinerary, Places, …) */
+.trip-page__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 0.75rem;
+  /* The tabs fall into two columns when this row is narrow (see .tabs--fill) */
+  container: tabs / inline-size;
+}
+
+.trip-page__map {
+  position: sticky;
+  top: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+@media (max-width: 56.25rem) {
+  .trip-page__body {
+    grid-template-columns: 1fr;
+  }
+
+  /* Map first on small screens, kept in view while scrolling the places. */
+  .trip-page__map {
+    order: -1;
+    top: 0;
+    z-index: 5;
+  }
+}

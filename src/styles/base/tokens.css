@@ -1,0 +1,53 @@
+/* Design tokens: colours, shadows, sizes. Light theme first, then dark. */
+:root {
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --text: #45413a;
+  --text-h: #1a1814;
+  --muted: #7d776c;
+  --border: #e4dfd5;
+  /* Blue-green (teal) */
+  --accent: #0e7c7b;
+  --accent-soft: rgba(14, 124, 123, 0.12);
+  --visited: #a8dcd6;
+  /* A road-trip day's drive on the map: charcoal, apart from the green and teal trails */
+  --drive: #343a40;
+  /* A flight to or from home on the map: raspberry, apart from the drives, trails and place colours */
+  --flight: #c2255c;
+  /* Done / finished, e.g. the Completed badge */
+  --success: #2b8a3e;
+  --shadow: 0 1px 2px rgba(30, 25, 15, 0.06), 0 8px 24px -12px rgba(30, 25, 15, 0.18);
+  --radius: 0.875rem;
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --map-height: clamp(23.75rem, 62vh, 37.5rem);
+
+  /*
+   * Place categories: one colour each, used by list numbers, tab dots and map pins. Kept apart
+   * from the teal theme.
+   */
+  --cat-place: #1971c2;
+  --cat-hike: #2f7d32;
+  --cat-bike: #0c8599;
+  --cat-restaurant: #b26b00;
+  --cat-accommodation: #6a4fc4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #131519;
+    --surface: #1b1e23;
+    --text: #c9c5bc;
+    --text-h: #f3f0e9;
+    --muted: #8e897f;
+    --border: #2b2f36;
+    /* Mid teal: readable as text on the dark surface and behind white text (about 4:1 both) */
+    --accent: #1d8b84;
+    --accent-soft: rgba(29, 139, 132, 0.2);
+    --visited: #1f4f4b;
+    --drive: #dee2e6;
+    --flight: #f06595;
+    --success: #69db7c;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  }
+}

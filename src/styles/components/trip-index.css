@@ -1,0 +1,46 @@
+/* List of every trip, in the world map's side panel when none is selected */
+.trip-index {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.trip-index__title {
+  font-size: 1.1rem;
+}
+
+/* Only the list scrolls; the heading and hint stay put. */
+.trip-index__list {
+  list-style: none;
+  margin: 0 -1.25rem -1.25rem;
+  padding: 0 1.25rem 1.25rem;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.trip-index__button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  border: 0;
+  background: transparent;
+  padding: 0.625rem 0.75rem;
+  margin: 0 -0.75rem;
+  width: calc(100% + 1.5rem);
+  border-radius: 0.625rem;
+}
+
+.trip-index__button:hover {
+  background: var(--accent-soft);
+}
+
+.trip-index__name {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.trip-index__meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+}

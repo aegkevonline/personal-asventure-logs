@@ -1,0 +1,32 @@
+/*
+ * Place category colour, as a BEM mix: add "category category--<id>" next to another
+ * block's class (number badge, map pin, dot) and that block picks up --category-color.
+ */
+.category--place {
+  --category-color: var(--cat-place);
+}
+
+.category--hike {
+  --category-color: var(--cat-hike);
+}
+
+.category--bike {
+  --category-color: var(--cat-bike);
+}
+
+.category--restaurant {
+  --category-color: var(--cat-restaurant);
+}
+
+.category--accommodation {
+  --category-color: var(--cat-accommodation);
+}
+
+/* Small coloured dot, e.g. in tab labels */
+.category-dot {
+  flex: none;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 50%;
+  background: var(--category-color, var(--accent));
+}

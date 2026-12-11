@@ -1,0 +1,6 @@
+/* A country's flag emoji in front of a trip name */
+.flag {
+  margin-right: 0.35em;
+  /* Emoji fonts sit a little high next to text */
+  vertical-align: -0.05em;
+}

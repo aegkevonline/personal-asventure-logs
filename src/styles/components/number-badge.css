@@ -1,0 +1,30 @@
+/* A place's map number in a coloured circle (colour from the category mix) */
+.number-badge {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-top: 0.0625rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--category-color, var(--accent));
+}
+
+/* No number: the place isn't on the map */
+.number-badge--empty {
+  background: transparent;
+  border: 2px dotted var(--border);
+}
+
+/* Inside a chip: a smaller pill that grows with the number */
+.number-badge--small {
+  width: auto;
+  min-width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0;
+  padding: 0 0.25rem;
+  border-radius: 999rem;
+  font-size: 0.65rem;
+}

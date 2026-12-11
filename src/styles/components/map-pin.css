@@ -1,0 +1,173 @@
+/*
+ * Map markers (MapLibre markers; MapLibre positions them via transform, so don't set one here).
+ * .pin: a trip on the world map. .stop-pin: a numbered place on a trip's map.
+ */
+
+.pin {
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.pin__dot {
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition: transform 150ms;
+}
+
+/* A finished trip: drawn over neighbouring pins (under the selected one), with a slightly
+   bigger dot holding a white check mark */
+.pin--completed {
+  z-index: 1;
+}
+
+.pin--completed .pin__dot {
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  color: #fff;
+}
+
+.pin__check {
+  display: block;
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.pin:hover .pin__dot,
+.pin:focus-visible .pin__dot {
+  transform: scale(1.25);
+}
+
+/* Doesn't match the trip search. On the dot: MapLibre sets an inline opacity on every marker. */
+.pin--faded .pin__dot {
+  opacity: 0.25;
+}
+
+.pin--active {
+  z-index: 2;
+}
+
+.pin--active .pin__dot {
+  transform: scale(1.35);
+  animation: pin-pulse 1.8s ease-out infinite;
+}
+
+.stop-pin {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.stop-pin__number {
+  display: grid;
+  place-items: center;
+  width: 1.625rem;
+  height: 1.625rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--category-color, var(--accent));
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transition:
+    transform 150ms,
+    opacity 150ms;
+}
+
+.stop-pin:hover .stop-pin__number,
+.stop-pin:focus-visible .stop-pin__number {
+  transform: scale(1.15);
+}
+
+/* While a day or a place is in focus: its pins keep their colour and sit on top, every other pin fades */
+.stop-pin--highlighted {
+  z-index: 1;
+  --pin-pulse: var(--category-color, var(--accent));
+}
+
+/* On the number, not the pin: MapLibre sets an inline opacity on every marker */
+.stop-pin--faded .stop-pin__number {
+  opacity: 0.25;
+}
+
+.stop-pin--faded:hover .stop-pin__number,
+.stop-pin--faded:focus-visible .stop-pin__number {
+  opacity: 1;
+}
+
+.stop-pin--active {
+  z-index: 2;
+}
+
+.stop-pin--active .stop-pin__number {
+  transform: scale(1.3);
+  animation: pin-pulse 1.8s ease-out infinite;
+}
+
+/* Name shown above a pin on hover, focus, or when selected */
+.pin__label,
+.stop-pin__label {
+  position: absolute;
+  bottom: calc(100% + 0.125rem);
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 0.1875rem 0.5rem;
+  border-radius: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-h);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms;
+}
+
+.pin:hover .pin__label,
+.pin:focus-visible .pin__label,
+.pin--active .pin__label,
+.stop-pin:hover .stop-pin__label,
+.stop-pin:focus-visible .stop-pin__label,
+.stop-pin--active .stop-pin__label {
+  opacity: 1;
+}
+
+@keyframes pin-pulse {
+  0% {
+    box-shadow:
+      0 1px 4px rgba(0, 0, 0, 0.45),
+      0 0 0 0 var(--pin-pulse, var(--accent));
+  }
+  100% {
+    box-shadow:
+      0 1px 4px rgba(0, 0, 0, 0.45),
+      0 0 0 12px transparent;
+  }
+}
+
+/* Where the reader is pointing on a hike's elevation profile; follows the pointer, not clickable */
+.trail-cursor {
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: var(--category-color, var(--cat-hike));
+  border: 3px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}

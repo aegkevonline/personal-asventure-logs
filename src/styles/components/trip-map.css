@@ -1,0 +1,10 @@
+/* A trip's map (TripMap.tsx). After map-loading.css: its placeholder mixes in this height. */
+.trip-map {
+  height: min(40rem, calc(100vh - 2.5rem));
+}
+
+@media (max-width: 56.25rem) {
+  .trip-map {
+    height: 18.75rem;
+  }
+}

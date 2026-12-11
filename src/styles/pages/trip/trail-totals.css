@@ -1,0 +1,65 @@
+/* Hiking and Biking tabs: the trails added up, above the list (and a road trip's driving, on the Itinerary tab) */
+.trail-totals {
+  padding: 0.875rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Above a list that has no gap of its own (the itinerary) */
+.trail-totals--above {
+  margin-bottom: 0.875rem;
+}
+
+/* A heading with an action beside it (the Getting around card's "Show on map") */
+.trail-totals__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.trail-totals__header .trail-totals__title {
+  margin: 0;
+}
+
+.trail-totals__title {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-h);
+}
+
+.trail-totals .hike-stats {
+  gap: 0.375rem 1.75rem;
+}
+
+.trail-totals .hike-stats__value {
+  font-size: 1.05rem;
+}
+
+/* The Getting around card's driving and flights, each under a small heading with its icon and button */
+.trail-totals__group + .trail-totals__group {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+}
+
+.trail-totals__subtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* "Elevation gain from 7 of 10 hikes": totals that leave some trails out */
+.trail-totals__note {
+  margin: 0.5rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}

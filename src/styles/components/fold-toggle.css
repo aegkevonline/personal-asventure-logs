@@ -1,0 +1,29 @@
+/* Chevron button that folds a section away (area cards, hikes); points right while folded */
+.fold-toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.fold-toggle:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.fold-toggle__chevron {
+  display: block;
+  transition: transform 150ms;
+}
+
+.fold-toggle[aria-expanded='false'] .fold-toggle__chevron {
+  transform: rotate(-90deg);
+}

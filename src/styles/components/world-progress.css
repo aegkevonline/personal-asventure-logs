@@ -1,0 +1,99 @@
+/* How much of the world has been visited (WorldProgress.tsx) */
+.world-progress {
+  margin-top: 2rem;
+  padding: 1.125rem 1.25rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.world-progress__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  margin-bottom: 1rem;
+}
+
+.world-progress__title {
+  font-size: 1.05rem;
+}
+
+.world-progress__totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 2rem;
+  flex: 1;
+  justify-content: flex-end;
+}
+
+.world-progress__total {
+  min-width: 12.5rem;
+  flex: 0 1 16.25rem;
+}
+
+.world-progress__total-text {
+  margin: 0 0 0.375rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.world-progress__total-value {
+  font-size: 1rem;
+  color: var(--text-h);
+}
+
+.world-progress__continents {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.375rem, 1fr));
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One continent's card */
+.continent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
+}
+
+.continent:not(.continent--reached) {
+  opacity: 0.6;
+}
+
+.continent__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.continent__name {
+  font-size: 0.9rem;
+}
+
+.continent__count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.continent--reached .continent__count {
+  color: var(--accent);
+}
+
+.continent__countries {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}

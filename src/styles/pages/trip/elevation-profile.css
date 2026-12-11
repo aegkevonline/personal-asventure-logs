@@ -1,0 +1,135 @@
+/* A hike's elevation along its trail, under its stats in the Hiking tab */
+.elevation-profile {
+  align-self: stretch;
+  max-width: 28.75rem;
+  margin: 0.375rem 0 0.125rem;
+}
+
+.elevation-profile__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.elevation-profile__readout {
+  color: var(--text-h);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.elevation-profile__chart {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.5rem;
+}
+
+.elevation-profile__readout strong {
+  font-weight: 700;
+}
+
+.elevation-profile__y-axis,
+.elevation-profile__x-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Max and min, placed level with their gridlines (top set inline) */
+.elevation-profile__y-axis {
+  position: relative;
+  height: 5.25rem;
+}
+
+.elevation-profile__y-axis span {
+  position: absolute;
+  right: 0;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.elevation-profile__y-axis .elevation-profile__y-sizer {
+  position: static;
+  visibility: hidden;
+  transform: none;
+}
+
+.elevation-profile__x-axis {
+  grid-column: 2;
+  padding-top: 0.125rem;
+}
+
+.elevation-profile__plot {
+  position: relative;
+  height: 5.25rem;
+  border-bottom: 1px solid var(--border);
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.elevation-profile__plot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 0.125rem;
+}
+
+.elevation-profile__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.elevation-profile__grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.elevation-profile__area {
+  fill: color-mix(in srgb, var(--category-color, var(--cat-hike)) 16%, transparent);
+}
+
+.elevation-profile__line {
+  fill: none;
+  stroke: var(--category-color, var(--cat-hike));
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.elevation-profile__crosshair {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0.0625rem;
+  background: var(--muted);
+  pointer-events: none;
+}
+
+.elevation-profile__dot {
+  position: absolute;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 50%;
+  background: var(--category-color, var(--cat-hike));
+  /* Surface ring so the dot stands off the line */
+  box-shadow: 0 0 0 2px var(--surface);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.elevation-profile__source {
+  margin: 0.25rem 0 0;
+  font-size: 0.7rem;
+  color: var(--muted);
+}

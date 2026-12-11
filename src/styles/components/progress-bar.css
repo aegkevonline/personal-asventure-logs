@@ -1,0 +1,14 @@
+.progress-bar {
+  height: 0.375rem;
+  border-radius: 999rem;
+  background: var(--accent-soft);
+  overflow: hidden;
+}
+
+.progress-bar__fill {
+  display: block;
+  height: 100%;
+  min-width: 0;
+  border-radius: inherit;
+  background: var(--accent);
+}
